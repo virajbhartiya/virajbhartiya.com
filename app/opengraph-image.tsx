@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { loadGeistMonoFonts, OG_COLORS, OG_SIZE } from "@/lib/og";
 
-export const alt = "Viraj Bhartiya — software engineer";
+export const alt = "Viraj Bhartiya — AI products and inference systems";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
@@ -113,7 +113,7 @@ export default async function OgImage() {
               }}
             >
               <span>{">"}</span>
-              <span>software engineer</span>
+              <span>AI products and inference systems</span>
             </div>
 
             {/* Intro */}
@@ -127,8 +127,7 @@ export default async function OgImage() {
                 marginTop: 16,
               }}
             >
-              I build things that live on the internet — weird, wonderful, and
-              probably over-engineered.
+              Legal research, local inference, and distributed compute.
             </div>
           </div>
 

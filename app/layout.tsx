@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s — Viraj Bhartiya",
   },
   description:
-    "Blockchain developer and full-stack engineer building decentralized systems, smart contracts, and high-performance web applications.",
+    "I build AI products and inference systems, from legal research to local and distributed model execution.",
   openGraph: {
     type: "website",
     siteName: "Viraj Bhartiya",
@@ -45,7 +45,7 @@ const personJsonLd = {
   url: SITE_URL,
   jobTitle: "Software Engineer",
   description:
-    "Blockchain developer and full-stack engineer building decentralized systems, smart contracts, and high-performance web applications.",
+    "I build AI products and inference systems, from legal research to local and distributed model execution.",
   sameAs: [
     "https://github.com/virajbhartiya",
     "https://www.linkedin.com/in/viraj-bhartiya/",

@@ -34,24 +34,19 @@ export function Hero() {
             Bhartiya
           </h1>
 
-          <p className="text-sm sm:text-[15px] text-accent mt-5 sm:mt-6 tracking-[0.18em] uppercase flex items-center gap-2">
-            <span aria-hidden="true">›</span>
-            software engineer
-          </p>
-
-          <p className="mt-7 sm:mt-9 text-[15px] sm:text-base text-fg/85 leading-relaxed max-w-[42ch]">
-            I build things that live on the internet — weird, wonderful, and
-            probably over-engineered.
+          <p className="text-base sm:text-lg text-accent mt-5 sm:mt-6 flex items-baseline gap-2">
+            <span aria-hidden="true">›</span>I build AI products and inference
+            systems
           </p>
 
           {/* CTAs */}
           <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm">
             <a
-              href="#projects"
+              href="#featured"
               className="group inline-flex items-center gap-2 text-accent py-2"
             >
               <span className="border-b border-accent group-hover:border-fg group-hover:text-fg pb-0.5 transition-colors">
-                see projects
+                see featured work
               </span>
               <span
                 aria-hidden="true"

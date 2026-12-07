@@ -39,7 +39,11 @@ export function Experience() {
           const buttonId = `${baseId}-button-${i}`;
 
           return (
-            <div key={i} className="relative pb-5 last:pb-0">
+            <div
+              key={exp.company}
+              id={exp.id}
+              className="relative scroll-mt-16 pb-5 last:pb-0"
+            >
               {/* Node dot */}
               <div
                 className={`absolute -left-6 sm:-left-7 top-[6px] w-[15px] h-[15px] flex items-center justify-center text-[10px] leading-none bg-[var(--bg)] transition-colors duration-300 ${
