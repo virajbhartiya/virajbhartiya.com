@@ -43,6 +43,7 @@ function getProjectType(tags: string[]): string {
         "Stable Diffusion",
         "MLX",
         "Legal AI",
+        "ONNX",
       ].includes(t),
     )
   )
@@ -119,8 +120,14 @@ export function ProjectsFeed() {
           <li key={project.title} className="contents">
             <a
               href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={
+                project.link.startsWith("https://") ? "_blank" : undefined
+              }
+              rel={
+                project.link.startsWith("https://")
+                  ? "noopener noreferrer"
+                  : undefined
+              }
               className="project-card group border border-border p-5 block relative flex flex-col"
             >
               <div className="flex items-baseline justify-between gap-3 mb-2">
@@ -132,13 +139,16 @@ export function ProjectsFeed() {
                 </span>
               </div>
               <div className="relative flex-1">
-                <p className="text-[13px] text-fg/75 leading-relaxed line-clamp-2">
+                <p
+                  className={`text-[13px] text-fg/75 leading-relaxed ${project.result ? "" : "line-clamp-2"}`}
+                >
                   {project.description}
                 </p>
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute right-0 bottom-0 w-12 h-[1.6em] bg-gradient-to-l from-[var(--bg)] to-transparent"
-                />
+                {project.result && (
+                  <p className="mt-2 text-[13px] leading-relaxed tabular-nums text-accent">
+                    {project.result}
+                  </p>
+                )}
               </div>
               <div className="mt-4 flex items-center justify-between gap-2">
                 <div className="flex flex-wrap gap-x-2.5 gap-y-1 min-w-0">
@@ -152,7 +162,7 @@ export function ProjectsFeed() {
                   className="text-sm text-muted group-hover:text-accent transition-colors select-none shrink-0"
                   aria-hidden="true"
                 >
-                  ↗
+                  {project.link.startsWith("https://") ? "↗" : "→"}
                 </span>
               </div>
             </a>

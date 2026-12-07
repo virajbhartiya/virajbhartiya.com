@@ -1,17 +1,87 @@
-export const projectData = [
+interface Project {
+  title: string;
+  description: string;
+  link: string;
+  tags: string[];
+  image?: string;
+  result?: string;
+}
+
+interface FeaturedProject extends Project {
+  linkLabel: string;
+  detail?: string;
+}
+
+export const cognia: FeaturedProject = {
+  title: "Cognia — AI Research",
+  description:
+    "Research over Indian tax law with hybrid retrieval, reranking, and citation checks that tie answers to the source passages.",
+  result:
+    "15K+ decisions indexed · 58 s → 35 s median answer latency in a 40-case local evaluation",
+  link: "https://cogniahq.tech/#demo",
+  linkLabel: "Try the tax treaty demo",
+  tags: ["Legal AI", "Retrieval", "PostgreSQL"],
+};
+
+export const featuredProjects: FeaturedProject[] = [
+  {
+    title: "Laya vs Jev",
+    description:
+      "Two models play the same game in real time. The local model runs on Apple Silicon with MLX, while a latency-aware planner keeps requests in flight and discards stale decisions.",
+    result:
+      "32.7 ms local vs. 373.3 ms hosted p50 answer latency in a 90-second smoke test",
+    detail:
+      "A collision prefilter cut total planner runtime from 1,290 ms to 564–600 ms across 366 snapshots with identical outputs.",
+    link: "https://github.com/virajbhartiya/laya-vs-jev/blob/main/docs/TREX_DEMO.md#earlier-live-smoke-test-2026-09-21",
+    linkLabel: "Read the benchmark notes",
+    tags: ["MLX", "Real-Time Systems", "AI"],
+  },
+  {
+    title: "Parity Protocol",
+    description:
+      "A Go scheduler and Docker runners distribute LLM inference and federated learning jobs. Independent workers rerun the same job, and the scheduler compares their output hashes to verify the result.",
+    result: "20+ Docker-isolated nodes",
+    link: "/blog/parity-protocol-deterministic-compute-with-teeth",
+    linkLabel: "Read the Parity write-up",
+    tags: ["Distributed Systems", "Go", "Docker"],
+  },
+  {
+    title: "Unvoro",
+    description:
+      "A reference video becomes a structured storyboard through Azure OpenAI vision and a Whisper transcript. Queued workers generate clips with Veo, then FFmpeg assembles the final render.",
+    link: "https://unvoro.com/",
+    linkLabel: "Visit Unvoro",
+    tags: ["OpenAI", "Whisper", "Veo", "FFmpeg"],
+  },
+];
+
+export const projectData: Project[] = [
+  cognia,
+  ...featuredProjects,
+  {
+    title: "IICPC Assessment Platform",
+    description:
+      "Built a contest desktop client with a Rust daemon that runs ONNX face embeddings on-device, plus Go APIs and a Next.js admin console.",
+    result: "15 s → 5 s identity-check interval",
+    link: "#iicpc-experience",
+    tags: ["ONNX", "Rust", "Go"],
+  },
   {
     title: "OneSwap: A DEX on Canton",
     description:
-      "The DEX and token launchpad I build at SatsTerminal. Atomic delivery-versus-payment swaps, liquidity pools, bonding-curve token launches, and EVM bridges on Canton mainnet, with $10M+ in settled volume since its July 2026 launch.",
+      "Built a DEX on Canton mainnet with atomic swaps, liquidity pools, and EVM bridges.",
+    result:
+      "$10M+ settled volume · 1M+ on-ledger transactions · 2.3M+ SDK requests",
     link: "https://www.oneswap.cc",
     tags: ["Blockchain", "Canton", "Daml"],
   },
   {
-    title: "Laya vs Jev: Latency Is Part of the Game",
+    title: "OnePump: Token Launchpad",
     description:
-      "Two AI models play Chrome's dino game side by side in real time: one runs locally on Apple Silicon with MLX, the other is a hosted API a third of a second away. A latency-aware planner keeps requests in flight, and safety shields are counted, not hidden. Live metrics and replay recording.",
-    link: "https://github.com/virajbhartiya/laya-vs-jev",
-    tags: ["MLX", "Real-Time Systems", "AI"],
+      "Built bonding-curve token launches on Canton with airdrops, holder claims, and graduation into liquidity pools.",
+    result: "1,300+ traders in the first two weeks",
+    link: "https://www.oneswap.cc/launchpad",
+    tags: ["Blockchain", "Canton", "Daml"],
   },
   {
     title: "flux: Source Control for Huge Monorepos",
@@ -41,13 +111,6 @@ export const projectData = [
       "A prediction market without order books or AMM curves: pick a cell on a live price grid and you win if the price lands there. Go settlement and resolver services, a canvas-rendered trading grid, and gasless deposits. ETHGlobal HackMoney 2026 finalist.",
     link: "/blog/blip-markets",
     tags: ["Blockchain", "Prediction Markets", "Go"],
-  },
-  {
-    title: "Parity Protocol: Verifiable Compute",
-    description:
-      "A decentralized compute network that verifies work by re-execution, not reputation. Runs untrusted workloads, LLM inference, and federated learning across Docker-isolated nodes, with staking, slashing, a Go SDK, and Solidity contracts. Prakalpa 2025 software track winner.",
-    link: "https://github.com/theblitlabs/parity-protocol",
-    tags: ["Distributed Systems", "Go", "Solidity"],
   },
   {
     title: "fusion-xbtc: Cross-Chain Atomic Swaps for Bitcoin",
@@ -80,14 +143,6 @@ export const projectData = [
     image: "images/Projects/summer-of-bitcoin.png",
     link: "https://github.com/virajbhartiya/Summer-Of-Bitcoin-2025",
     tags: ["Blockchain", "Bitcoin", "Go"],
-  },
-  {
-    title: "Cognia: Research Over Indian Law",
-    description:
-      "A research tool over a curated library of Indian statutes, rules, and judgments that answers questions with the sources behind them. Started as an enterprise AI memory layer with pgvector, a browser extension, and an MCP server.",
-    image: "images/Projects/recallos.png",
-    link: "https://cogniahq.tech",
-    tags: ["Legal AI", "Retrieval", "PostgreSQL"],
   },
   {
     title: "Rail Throughput Optimization (SIH 2025)",

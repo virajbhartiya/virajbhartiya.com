@@ -3,10 +3,19 @@ export interface Experience {
   company: string;
   /** Optional date range, e.g. "Nov 2025 – Present". */
   period?: string;
+  id?: string;
   description: string[];
 }
 
 export const experienceData: Experience[] = [
+  {
+    title: "Co-founder",
+    company: "Cognia",
+    description: [
+      "Building Cognia, an AI research tool for Indian tax law that links answers to the passages behind them.",
+      "Built the product end to end: statute and judgment ingestion, judgment identity and retrieval, search and answer generation, and the web app and its AWS deployment.",
+    ],
+  },
   {
     title: "Founding Engineer",
     company: "SatsTerminal",
@@ -14,20 +23,11 @@ export const experienceData: Experience[] = [
     description: [
       "Built OneSwap, a DEX on Canton mainnet, from AMM smart contracts to swap execution and liquidity management. Since its July 2026 mainnet launch it has settled $10M+ in volume across 1M+ on-ledger transactions, with about $1M in TVL.",
       "Designed atomic delivery-versus-payment settlement so both assets change hands in one ledger transaction, with slippage limits enforced on-chain. Profiled mainnet swaps down to sequencer round trips and remote confirmers; median settlement is 6.3 seconds.",
-      "Built the token launchpad: CIP-0056 issuance, bonding-curve trading, graduation into liquidity pools, airdrops, and holder claims. It traded 25M+ CC across 1,300+ traders in its first two weeks on mainnet.",
+      "Built OnePump, the token launchpad: CIP-0056 issuance, bonding-curve trading, graduation into liquidity pools, airdrops, and holder claims. It traded 25M+ CC across 1,300+ traders in its first two weeks on mainnet.",
       "Run the Canton mainnet validators and production stack, through upgrades from 0.6 to 0.9. Built an auto-halt safety guard that stops the stack on stuck swaps, pool drains (k-invariant checks), or on-ledger solvency shortfalls, with a dead-man's switch in case the guard itself dies.",
       "Engineered the accounting and recovery systems behind swaps and liquidity provision: a write-ahead intent journal, deposit attribution, reserve reconciliation against the ledger, idempotent retries, and exact-holding refunds.",
       "Integrated Squid Router and Circle xReserve bridges that have moved $1.2M+ between EVM chains and Canton, and shipped the integrator and trader SDKs used by 26 partner accounts across 2.3M+ requests.",
       "Built a BTC-backed borrowing flow that bridges collateral into EVM lending protocols and delivers stablecoins without repeated user signatures, using deterministic smart accounts, scoped session keys, and durable cross-chain orchestration.",
-    ],
-  },
-  {
-    title: "Co-founder",
-    company: "Cognia",
-    description: [
-      "Building Cognia, a research tool over a curated library of Indian law (statutes, rules, and judgments) that answers questions with the sources behind them.",
-      "Built the product end to end: statute and judgment ingestion, judgment identity and retrieval, search and answer generation, and the web app and its AWS deployment.",
-      "Started as an enterprise AI memory layer with a browser extension, SDKs, and an MCP server, then pivoted to legal research in September 2026.",
     ],
   },
   {
@@ -61,6 +61,7 @@ export const experienceData: Experience[] = [
   {
     title: "Tech Team",
     company: "IICPC",
+    id: "iicpc-experience",
     description: [
       "Built IICPC, an end-to-end platform for secure programming contests and technical assessments, with a web control plane for admins and a dedicated desktop environment for contestants.",
       "Designed the product as a split-runtime system with a Next.js 14 control plane and a Tauri desktop client backed by a Rust security daemon for native IPC, fullscreen lockdown, session heartbeats, webcam capture, and ONNX-based proctoring signals.",
@@ -82,7 +83,7 @@ export const experienceData: Experience[] = [
     description: [
       "Built the fantasy football app and website end-to-end, shaping the core product experience across mobile and web.",
       "Designed the player data ingestion pipeline for the top five football leagues, processing 100+ datapoints per player to power the platform.",
-      "Architected backend systems for live scoring, squad management, and real-time sync across Flutter and React clients, keeping API responses under 300ms p95.",
+      "Built live scoring and contest APIs with sub-250 ms p95 latency across five leagues, alongside squad management and real-time sync for Flutter and React clients.",
     ],
   },
 ];
